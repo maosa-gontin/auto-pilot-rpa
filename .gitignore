@@ -250,3 +250,7 @@ Auto-Pilot ランタイム*
 e_picker/
 rag_pipeline/
 scenarios/
+
+# コピー・バックアップ・メモ類
+* - コピー.*
+*＿*.txt
