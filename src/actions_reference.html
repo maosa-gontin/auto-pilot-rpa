@@ -1,0 +1,895 @@
+
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><title>Auto-Pilot アクションリファレンス</title>
+<script src="https://cdn.tailwindcss.com"></script><style>html{scroll-behavior:smooth} .sidebar-link.active{background-color:#1d4ed8; color:white;}</style>
+</head><body class="bg-gray-100 text-gray-800">
+<div class="flex"><aside class="w-1/4 h-screen sticky top-0 bg-gray-800 text-white p-6 overflow-y-auto">
+<h1 class="text-2xl font-bold mb-6">アクションリファレンス</h1><nav><div><h3 class="font-semibold text-lg my-3 px-4">core_plugin</h3>
+<a href="#action-core_plugin-create_envelope" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">create_envelope</a>
+<a href="#action-core_plugin-get_current_time" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_current_time</a>
+<a href="#action-core_plugin-log_envelope_messages" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">log_envelope_messages</a>
+<a href="#action-core_plugin-log_to_gui" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">log_to_gui</a>
+<a href="#action-core_plugin-read_json_file" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">read_json_file</a>
+<a href="#action-core_plugin-run_custom_action" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">run_custom_action</a>
+<a href="#action-core_plugin-set_gui_value" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">set_gui_value</a>
+<a href="#action-core_plugin-set_variable" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">set_variable</a>
+</div><div><h3 class="font-semibold text-lg my-3 px-4">csv_plugin</h3>
+<a href="#action-csv_plugin-append_csv_row" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">append_csv_row</a>
+<a href="#action-csv_plugin-read_csv_column" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">read_csv_column</a>
+</div><div><h3 class="font-semibold text-lg my-3 px-4">desktop_plugin</h3>
+<a href="#action-desktop_plugin-desktop_click" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">desktop_click</a>
+<a href="#action-desktop_plugin-desktop_close_app" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">desktop_close_app</a>
+<a href="#action-desktop_plugin-desktop_get_text" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">desktop_get_text</a>
+<a href="#action-desktop_plugin-desktop_get_window" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">desktop_get_window</a>
+<a href="#action-desktop_plugin-desktop_start_app" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">desktop_start_app</a>
+<a href="#action-desktop_plugin-desktop_type" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">desktop_type</a>
+<a href="#action-desktop_plugin-desktop_wait" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">desktop_wait</a>
+</div><div><h3 class="font-semibold text-lg my-3 px-4">excel_plugin</h3>
+<a href="#action-excel_plugin-append_excel_row" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">append_excel_row</a>
+<a href="#action-excel_plugin-read_excel_column" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">read_excel_column</a>
+<a href="#action-excel_plugin-read_excel_rows" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">read_excel_rows</a>
+<a href="#action-excel_plugin-update_excel_cell_by_key" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">update_excel_cell_by_key</a>
+</div><div><h3 class="font-semibold text-lg my-3 px-4">integration_plugin</h3>
+<a href="#action-integration_plugin-extract_text_from_pdf" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">extract_text_from_pdf</a>
+<a href="#action-integration_plugin-get_env_variable" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_env_variable</a>
+<a href="#action-integration_plugin-get_json_value" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_json_value</a>
+<a href="#action-integration_plugin-get_mime_type" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_mime_type</a>
+<a href="#action-integration_plugin-load_file_as_base64" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">load_file_as_base64</a>
+<a href="#action-integration_plugin-send_request" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">send_request</a>
+</div><div><h3 class="font-semibold text-lg my-3 px-4">voice_plugin</h3>
+<a href="#action-voice_plugin-speak_text" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">speak_text</a>
+</div><div><h3 class="font-semibold text-lg my-3 px-4">web_plugin</h3>
+<a href="#action-web_plugin-attribute_equals" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">attribute_equals</a>
+<a href="#action-web_plugin-check_element" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">check_element</a>
+<a href="#action-web_plugin-click_and_download" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">click_and_download</a>
+<a href="#action-web_plugin-click_and_wait_for_popup" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">click_and_wait_for_popup</a>
+<a href="#action-web_plugin-click_element" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">click_element</a>
+<a href="#action-web_plugin-close_browser" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">close_browser</a>
+<a href="#action-web_plugin-element_exists" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">element_exists</a>
+<a href="#action-web_plugin-execute_script" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">execute_script</a>
+<a href="#action-web_plugin-get_attribute" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_attribute</a>
+<a href="#action-web_plugin-get_current_url" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_current_url</a>
+<a href="#action-web_plugin-get_text" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_text</a>
+<a href="#action-web_plugin-get_title" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">get_title</a>
+<a href="#action-web_plugin-handle_next_dialog" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">handle_next_dialog</a>
+<a href="#action-web_plugin-hover_element" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">hover_element</a>
+<a href="#action-web_plugin-is_checked" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">is_checked</a>
+<a href="#action-web_plugin-is_element_visible" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">is_element_visible</a>
+<a href="#action-web_plugin-navigate_to" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">navigate_to</a>
+<a href="#action-web_plugin-plugin_close_window" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">plugin_close_window</a>
+<a href="#action-web_plugin-press_key" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">press_key</a>
+<a href="#action-web_plugin-run_custom_web_logic" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">run_custom_web_logic</a>
+<a href="#action-web_plugin-scroll_page" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">scroll_page</a>
+<a href="#action-web_plugin-select_option" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">select_option</a>
+<a href="#action-web_plugin-set_viewport_size" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">set_viewport_size</a>
+<a href="#action-web_plugin-start_browser" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">start_browser</a>
+<a href="#action-web_plugin-take_screenshot" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">take_screenshot</a>
+<a href="#action-web_plugin-tap_element" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">tap_element</a>
+<a href="#action-web_plugin-text_matches" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">text_matches</a>
+<a href="#action-web_plugin-type_text" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">type_text</a>
+<a href="#action-web_plugin-type_text_humanlike" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">type_text_humanlike</a>
+<a href="#action-web_plugin-upload_file" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">upload_file</a>
+<a href="#action-web_plugin-wait" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">wait</a>
+<a href="#action-web_plugin-wait_for_element_attached" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">wait_for_element_attached</a>
+<a href="#action-web_plugin-wait_for_element_detached" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">wait_for_element_detached</a>
+<a href="#action-web_plugin-wait_for_element_visible" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">wait_for_element_visible</a>
+<a href="#action-web_plugin-wait_for_load_state" class="sidebar-link block pl-8 pr-4 py-2 text-sm rounded-md hover:bg-gray-700">wait_for_load_state</a>
+</div></nav></aside>
+<main class="w-3/4 p-10"><section id="plugin-core_plugin" class="mb-12">
+<h2 class="text-3xl font-bold border-b pb-4 mb-8">プラグイン: core_plugin</h2><div id="action-core_plugin-create_envelope" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">create_envelope</h4>
+  <p class="mb-6 text-gray-600">EDDP仕様に準拠したResult Envelope（ステータス管理用の辞書）を生成します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>ok</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 処理が成功したかどうかの真偽値（"True" または "False"）。デフォルトは True。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>status</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ステータスを表す文字列（例: "SUCCESS", "ERROR", "EMPTY_DATA"）。デフォルトは "SUCCESS"。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>message</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 詳細な結果やエラー内容を表すメッセージ文字列。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>gui_messages</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) GUIログに出力したいメッセージの文字列またはリスト。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>data</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 後続の処理に引き継ぎたい任意のデータ。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>error</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) エラー発生時の詳細情報（辞書など）。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>artifacts</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 処理によって生成されたファイルパス等のリスト。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-core_plugin-get_current_time" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_current_time</h4>
+  <p class="mb-6 text-gray-600">現在の日時を指定されたフォーマットの文字列で返します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>format</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 日時の書式。デフォルトは`"%Y/%m/%d %H:%M:%S"`です。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">フォーマットされた現在日時の文字列。</p>
+</div>
+<div id="action-core_plugin-log_envelope_messages" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">log_envelope_messages</h4>
+  <p class="mb-6 text-gray-600">カスタムアクションの戻り値(エンベロープ)に含まれる `gui_messages` を、リストの括弧なしで綺麗にGUIへ出力します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>envelope</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) `make_result` 関数で生成された辞書データを含む変数。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-core_plugin-log_to_gui" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">log_to_gui</h4>
+  <p class="mb-6 text-gray-600">YAMLから渡されたメッセージを、GUIのログエリアに表示します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>message</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) GUIログに表示したいメッセージ文字列。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-core_plugin-read_json_file" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">read_json_file</h4>
+  <p class="mb-6 text-gray-600">指定されたJSONファイルを読み込み、内容を辞書またはリストとして返します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 読み込むJSONファイルのパス。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>encoding</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ファイルの文字コード（デフォルト: utf-8）。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">読み込んだJSONデータ（辞書またはリスト）。</p>
+</div>
+<div id="action-core_plugin-run_custom_action" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">run_custom_action</h4>
+  <p class="mb-6 text-gray-600">開発者が定義したPython関数を実行します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>function_name</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 実行したい関数の名前（文字列）。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>args</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 指定した関数に渡したい引数をまとめた辞書。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">実行したカスタム関数の戻り値。</p>
+</div>
+<div id="action-core_plugin-set_gui_value" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">set_gui_value</h4>
+  <p class="mb-6 text-gray-600">カスタムGUI上の指定されたウィジェットに値を設定します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>widget_key</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 値を設定したいGUIウィジェットのキー。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>value</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 設定したい値。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-core_plugin-set_variable" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">set_variable</h4>
+  <p class="mb-6 text-gray-600">指定された値をそのまま返し、変数として定義するために使用します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>value</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 変数に設定したい値。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">`value`パラメータで指定された値そのもの。</p>
+</div>
+</section>
+<section id="plugin-csv_plugin" class="mb-12">
+<h2 class="text-3xl font-bold border-b pb-4 mb-8">プラグイン: csv_plugin</h2><div id="action-csv_plugin-append_csv_row" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">append_csv_row</h4>
+  <p class="mb-6 text-gray-600">指定されたCSVファイルの末尾に、新しい行としてデータを追記します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 書き込むCSVファイルのパス。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>data_to_write</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 追記したい行データ（リスト形式）。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>encoding</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ファイルの文字コード（デフォルト: utf-8）。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-csv_plugin-read_csv_column" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">read_csv_column</h4>
+  <p class="mb-6 text-gray-600">指定されたCSVファイルの特定の1列から全データを読み込み、リストとして返します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 読み込むCSVファイルのパス。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>column_name</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 読み込みたい列のヘッダー名（1行目の値）。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>encoding</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ファイルの文字コード（デフォルト: utf-8）。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">指定列の全データを格納したリスト。</p>
+</div>
+</section>
+<section id="plugin-desktop_plugin" class="mb-12">
+<h2 class="text-3xl font-bold border-b pb-4 mb-8">プラグイン: desktop_plugin</h2><div id="action-desktop_plugin-desktop_click" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">desktop_click</h4>
+  <p class="mb-6 text-gray-600">指定された要素をクリックします。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>window_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 操作対象のウィンドウオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) クリックしたい要素を特定する条件（辞書形式）。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-desktop_plugin-desktop_close_app" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">desktop_close_app</h4>
+  <p class="mb-6 text-gray-600">アプリケーションを終了します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>app_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 終了するアプリケーションオブジェクト。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-desktop_plugin-desktop_get_text" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">desktop_get_text</h4>
+  <p class="mb-6 text-gray-600">指定された要素のテキストを取得します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>window_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 操作対象のウィンドウオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 要素を特定する条件。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">取得したテキスト文字列。</p>
+</div>
+<div id="action-desktop_plugin-desktop_get_window" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">desktop_get_window</h4>
+  <p class="mb-6 text-gray-600">アプリケーションの中から操作対象となるトップレベルウィンドウを特定します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>app_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) `start_app` で取得したアプリケーションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ウィンドウを特定する条件（辞書形式）。例: `{title: "無題 - メモ帳"}`</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">ウィンドウオブジェクト (window_ref)。</p>
+</div>
+<div id="action-desktop_plugin-desktop_start_app" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">desktop_start_app</h4>
+  <p class="mb-6 text-gray-600">アプリケーションを起動、または実行中のプロセスに接続します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>path</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(起動時) 実行ファイルのパス (例: "notepad.exe")。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>process_id</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(接続時) 接続するプロセスID。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>title</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(接続時) 接続するウィンドウのタイトル（正規表現可）。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>backend</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) "uia" (推奨) または "win32"。デフォルトは "uia"。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">アプリケーションオブジェクト (app_session)。</p>
+</div>
+<div id="action-desktop_plugin-desktop_type" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">desktop_type</h4>
+  <p class="mb-6 text-gray-600">指定された要素（または現在のフォーカス）にキー入力を送信します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>window_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 操作対象のウィンドウオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 入力先の要素。省略時はウィンドウ全体へ送信。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>text</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 入力するテキスト。特殊キーは `{ENTER}` のように指定。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-desktop_plugin-desktop_wait" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">desktop_wait</h4>
+  <p class="mb-6 text-gray-600">指定された要素が表示されるまで待機します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>window_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 操作対象のウィンドウオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 待機対象の要素。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト秒数。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+</section>
+<section id="plugin-excel_plugin" class="mb-12">
+<h2 class="text-3xl font-bold border-b pb-4 mb-8">プラグイン: excel_plugin</h2><div id="action-excel_plugin-append_excel_row" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">append_excel_row</h4>
+  <p class="mb-6 text-gray-600">指定されたExcelシートの最終行に、新しい行としてデータを追記します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 書き込むExcelファイルのパス。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>data_to_write</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 追記したい行データ（リスト形式）。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>sheet_name</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 操作対象のシート名。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-excel_plugin-read_excel_column" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">read_excel_column</h4>
+  <p class="mb-6 text-gray-600">指定されたExcelファイルの特定の1列から全データを読み込み、リストとして返します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 読み込むExcelファイルのパス。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>column_name</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 読み込みたい列のヘッダー名（1行目の値）。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>sheet_name</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 操作対象のシート名。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">指定列の全セルの値を格納したリスト。</p>
+</div>
+<div id="action-excel_plugin-read_excel_rows" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">read_excel_rows</h4>
+  <p class="mb-6 text-gray-600">Excelシートの全行を読み込み、各行を一つの辞書としたリストを返します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 読み込むExcelファイルのパス。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>sheet_name</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 操作対象のシート名。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">各行のデータを格納した辞書のリスト。</p>
+</div>
+<div id="action-excel_plugin-update_excel_cell_by_key" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">update_excel_cell_by_key</h4>
+  <p class="mb-6 text-gray-600">指定された条件に一致する行を探し、特定の列の値を更新します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) Excelファイルのパス。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>sheet_name</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) シート名。省略時はアクティブシート。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>lookup_col</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 検索対象の列名（キーとなる列）。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>lookup_val</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 検索する値。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>target_col</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 書き込み対象の列名。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>update_val</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 書き込む値。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>update_all</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) trueなら一致する全行を更新、falseなら最初の1行のみ更新。デフォルトはfalse。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">更新した行数を含むメッセージ。</p>
+</div>
+</section>
+<section id="plugin-integration_plugin" class="mb-12">
+<h2 class="text-3xl font-bold border-b pb-4 mb-8">プラグイン: integration_plugin</h2><div id="action-integration_plugin-extract_text_from_pdf" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">extract_text_from_pdf</h4>
+  <p class="mb-6 text-gray-600">PDFファイルからテキストを抽出して返す。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) PDFファイルのパス</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-integration_plugin-get_env_variable" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_env_variable</h4>
+  <p class="mb-6 text-gray-600">環境変数から値を取得する。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>name</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 環境変数名</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>default</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) デフォルト値</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-integration_plugin-get_json_value" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_json_value</h4>
+  <p class="mb-6 text-gray-600">JSON形式のデータから、指定されたパスの値を取得する。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>data</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) JSONデータ（辞書またはリスト）</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>path</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 取得したい値へのパス (ドット区切り)</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-integration_plugin-get_mime_type" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_mime_type</h4>
+  <p class="mb-6 text-gray-600">ファイルパスからMIMEタイプを推測して返す。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ファイルのパス</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-integration_plugin-load_file_as_base64" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">load_file_as_base64</h4>
+  <p class="mb-6 text-gray-600">ファイルを読み込み、Base64エンコードされた文字列として返す。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ファイルのパス</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-integration_plugin-send_request" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">send_request</h4>
+  <p class="mb-6 text-gray-600">指定されたURLにHTTPリクエストを送信し、応答を返す。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>url</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) リクエスト先のURL</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>method</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) HTTPメソッド (GET, POSTなど)。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>headers</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) リクエストヘッダー (辞書形式)</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>json_data</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) POSTで送信するJSONデータ (辞書形式)</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+</section>
+<section id="plugin-voice_plugin" class="mb-12">
+<h2 class="text-3xl font-bold border-b pb-4 mb-8">プラグイン: voice_plugin</h2><div id="action-voice_plugin-speak_text" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">speak_text</h4>
+  <p class="mb-6 text-gray-600">指定されたテキスト文字列を、PCのスピーカーから音声で読み上げます。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>text</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 読み上げたいテキスト。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">読み上げが成功したことを示すメッセージ文字列。</p>
+</div>
+</section>
+<section id="plugin-web_plugin" class="mb-12">
+<h2 class="text-3xl font-bold border-b pb-4 mb-8">プラグイン: web_plugin</h2><div id="action-web_plugin-attribute_equals" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">attribute_equals</h4>
+  <p class="mb-6 text-gray-600">指定要素の属性値が、期待した値と一致するか確認します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 属性を比較したい要素のセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>attribute_name</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 取得したい属性の名前(例: `class`)。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>expected_value</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 比較対象の値。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">属性値が一致すれば `True`、要素がない、または一致しなければ `False` を返します。</p>
+</div>
+<div id="action-web_plugin-check_element" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">check_element</h4>
+  <p class="mb-6 text-gray-600">チェックボックスやラジオボタンにチェックを入れます。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) チェック対象の要素セレクタ。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-click_and_download" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">click_and_download</h4>
+  <p class="mb-6 text-gray-600">指定要素をクリックし、発生したダウンロードイベントを捕捉して保存します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) クリックするダウンロードボタンのセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>save_path</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ファイルの保存先パス（ファイル名含む）。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ダウンロード開始までの待機時間（ミリ秒）。デフォルトは30000(30秒)。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">保存されたファイルのパス。</p>
+</div>
+<div id="action-web_plugin-click_and_wait_for_popup" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">click_and_wait_for_popup</h4>
+  <p class="mb-6 text-gray-600">指定要素をクリックし、新しく開いた別ウィンドウ（タブやポップアップ）を捕捉します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) クリック操作を行う元のブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) クリック対象（別窓を開くトリガーとなるリンクやボタン）のセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ポップアップが開くまでの待機時間（ミリ秒）。デフォルトは10000(10秒)。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">新しく開いた画面（ポップアップ）のセッションオブジェクト。</p>
+</div>
+<div id="action-web_plugin-click_element" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">click_element</h4>
+  <p class="mb-6 text-gray-600">指定された要素をクリックします。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) クリック対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-close_browser" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">close_browser</h4>
+  <p class="mb-6 text-gray-600">起動したブラウザを終了します。（診断機能付き修正版）</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>browser_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) `start_browser`が返したブラウザセッションオブジェクト。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-element_exists" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">element_exists</h4>
+  <p class="mb-6 text-gray-600">指定セレクタに一致する要素が1つ以上存在するか確認します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 存在を確認したい要素のセレクタ。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">要素が存在すれば`True`、なければ`False`を返します。</p>
+</div>
+<div id="action-web_plugin-execute_script" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">execute_script</h4>
+  <p class="mb-6 text-gray-600">ブラウザ上でJavaScriptコードを実行します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr><td colspan="3" class="p-3 text-center text-gray-500 border-t">なし</td></tr></tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-get_attribute" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_attribute</h4>
+  <p class="mb-6 text-gray-600">指定要素の特定のHTML属性の値を取得します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 属性を取得したい要素のセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>attribute_name</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 取得したい属性の名前(例: `href`)。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">取得した属性値の文字列。</p>
+</div>
+<div id="action-web_plugin-get_current_url" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_current_url</h4>
+  <p class="mb-6 text-gray-600">現在のページのURLを取得します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">現在のページのURL文字列。</p>
+</div>
+<div id="action-web_plugin-get_text" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_text</h4>
+  <p class="mb-6 text-gray-600">指定要素から表示テキストを取得します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) テキストを取得したい要素のセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">取得したテキスト文字列。</p>
+</div>
+<div id="action-web_plugin-get_title" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">get_title</h4>
+  <p class="mb-6 text-gray-600">現在のページのタイトルを取得します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">ページのタイトル文字列。</p>
+</div>
+<div id="action-web_plugin-handle_next_dialog" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">handle_next_dialog</h4>
+  <p class="mb-6 text-gray-600">次に表示されるダイアログ（Alert/Confirm）を自動的に承諾(OK)または拒否(Cancel)するよう予約します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>action</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) `accept` (OK) または `dismiss` (Cancel)。デフォルトは `accept`。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-hover_element" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">hover_element</h4>
+  <p class="mb-6 text-gray-600">指定された要素の上にマウスカーソルを移動させます（ホバー）。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ホバー対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-is_checked" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">is_checked</h4>
+  <p class="mb-6 text-gray-600">指定要素（チェックボックスなど）がチェックされているか確認します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 確認したい要素のセレクタ。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">チェックされていれば `True`、要素がない、または未チェックなら `False` を返します。</p>
+</div>
+<div id="action-web_plugin-is_element_visible" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">is_element_visible</h4>
+  <p class="mb-6 text-gray-600">指定要素が画面上で表示されているか確認します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 確認したい要素のセレクタ。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">表示されていれば`True`、なければ`False`を返します。</p>
+</div>
+<div id="action-web_plugin-navigate_to" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">navigate_to</h4>
+  <p class="mb-6 text-gray-600">指定されたURLにページを移動します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>url</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 移動先のURL。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:30000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-plugin_close_window" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">plugin_close_window</h4>
+  <p class="mb-6 text-gray-600">対象のウィンドウ(タブ・ポップアップ)をブラウザ機能で安全に閉じます。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 対象となるPlaywrightのPage/ブラウザセッションオブジェクト。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">クローズ処理が正常に実行されれば `True`、例外が発生した場合は `False` を返します。</p>
+</div>
+<div id="action-web_plugin-press_key" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">press_key</h4>
+  <p class="mb-6 text-gray-600">指定要素にキーボードのキーを押す操作をシミュレートします。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 操作対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>key</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 押下するキーの名前(例: `Enter`, `ArrowDown`)。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-run_custom_web_logic" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">run_custom_web_logic</h4>
+  <p class="mb-6 text-gray-600">_run_custom_web_logicを実行します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr><td colspan="3" class="p-3 text-center text-gray-500 border-t">なし</td></tr></tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-scroll_page" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">scroll_page</h4>
+  <p class="mb-6 text-gray-600">ページを指定された方向に段階的にスクロールします。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>direction</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) スクロール方向 (`top` or `bottom`)。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-select_option" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">select_option</h4>
+  <p class="mb-6 text-gray-600">ドロップダウンリストから特定の選択肢を選びます。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ドロップダウンリストのセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>value</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 選択したいoptionタグのvalue属性値。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>label</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 選択したいoptionタグの表示テキスト（表示名）。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 選択完了までの待機時間（ミリ秒）[デフォルト: 30000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-set_viewport_size" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">set_viewport_size</h4>
+  <p class="mb-6 text-gray-600">ブラウザの表示領域のサイズを動的に変更します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>size</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) `{"width": 1280, "height": 720}` の形式で指定。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-start_browser" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">start_browser</h4>
+  <p class="mb-6 text-gray-600">新しいWebブラウザを起動し、操作の準備をします。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>headless</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) `true`にすると、ブラウザを画面表示せずに実行します。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>profile_name</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) `profiles`フォルダ内の指定プロファイルを使用して起動します。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>device</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) `iPhone 13`などPlaywrightが定義するデバイス名を指定します。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>basic_auth_user</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ベーシック認証（アクセス時のログインポップアップ）を突破するためのユーザー名。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>basic_auth_pass</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) ベーシック認証を突破するためのパスワード。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">後続のWeb操作アクションで使用するブラウザセッションオブジェクト。</p>
+</div>
+<div id="action-web_plugin-take_screenshot" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">take_screenshot</h4>
+  <p class="mb-6 text-gray-600">現在のブラウザ表示内容のスクリーンショットを撮影し保存します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>filepath</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 保存する画像ファイルのパス。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>full_page</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) `true`にするとページ全体を撮影します。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-tap_element" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">tap_element</h4>
+  <p class="mb-6 text-gray-600">要素に対してタッチ操作の「タップ」を実行します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) タップ対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-text_matches" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">text_matches</h4>
+  <p class="mb-6 text-gray-600">指定要素のテキストが、期待した文字列と一致するか確認します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) テキストを比較したい要素のセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>expected_text</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 比較対象の文字列。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">テキストが一致すれば `True`、要素がない、または一致しなければ `False` を返します。</p>
+</div>
+<div id="action-web_plugin-type_text" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">type_text</h4>
+  <p class="mb-6 text-gray-600">指定された要素に文字列を入力します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 入力対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>text_to_type</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 入力したい文字列。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-type_text_humanlike" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">type_text_humanlike</h4>
+  <p class="mb-6 text-gray-600">指定された要素に、人間のように一文字ずつ文字列を入力します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 入力対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>text_to_type</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 入力したい文字列。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>delay</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 各文字の入力間の待機時間（ミリ秒）。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-upload_file" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">upload_file</h4>
+  <p class="mb-6 text-gray-600">input[type='file']要素に対してファイルをアップロードします。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) アップロード要素（inputタグ）のセレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>filepaths</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) アップロードするファイルのパス（文字列またはリスト）。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-wait" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">wait</h4>
+  <p class="mb-6 text-gray-600">指定された秒数だけ、処理を一時停止します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>seconds</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 待機する秒数。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">なし</p>
+</div>
+<div id="action-web_plugin-wait_for_element_attached" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">wait_for_element_attached</h4>
+  <p class="mb-6 text-gray-600">指定された要素がDOMツリーに追加されるまで待機します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 待機対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:10000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">追加されれば `True`、タイムアウトすれば `False` を返します。</p>
+</div>
+<div id="action-web_plugin-wait_for_element_detached" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">wait_for_element_detached</h4>
+  <p class="mb-6 text-gray-600">指定された要素がページから削除されるまで待機します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 待機対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">削除されれば `True`、消えずにタイムアウトすれば `False` を返します。</p>
+</div>
+<div id="action-web_plugin-wait_for_element_visible" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">wait_for_element_visible</h4>
+  <p class="mb-6 text-gray-600">指定された要素が画面に表示されるまで待機します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>selector</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) 待機対象の要素セレクタ。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:10000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">表示されれば `True`、タイムアウトすれば `False` を返します。</p>
+</div>
+<div id="action-web_plugin-wait_for_load_state" class="mb-8 p-6 bg-white rounded-xl shadow-lg">
+  <h4 class="text-2xl font-bold mb-4 text-gray-800">wait_for_load_state</h4>
+  <p class="mb-6 text-gray-600">ページの読み込み状態が特定になるまで待機します。</p>
+  <h5 class="font-semibold mb-3">パラメータ</h5>
+  <div class="overflow-x-auto"><table class="w-full text-left border-collapse">
+    <thead class="bg-gray-100"><tr><th class="p-3 font-semibold">名前</th><th class="p-3 font-semibold">必須/任意</th><th class="p-3 font-semibold">説明</th></tr></thead>
+<tbody><tr class="bg-white"><td class="p-3 border-t"><code>page_ref</code></td><td class="p-3 border-t">必須</td><td class="p-3 border-t">(必須) ブラウザセッションオブジェクト。</td></tr>
+<tr class="bg-gray-50"><td class="p-3 border-t"><code>state</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) 待機状態 (`load`, `domcontentloaded`, `networkidle`など)。</td></tr>
+<tr class="bg-white"><td class="p-3 border-t"><code>timeout</code></td><td class="p-3 border-t">任意</td><td class="p-3 border-t">(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:30000]。</td></tr>
+</tbody></table></div>
+  <h5 class="font-semibold mt-6 mb-2">戻り値</h5>
+<p class="text-sm text-gray-700 bg-gray-50 p-3 rounded-md">完了すれば `True`、タイムアウトすれば `False` を返します。</p>
+</div>
+</section>
+</main></div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const targets = document.querySelectorAll('div[id^="action-"]');
+    const links = document.querySelectorAll('.sidebar-link');
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                links.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href').substring(1) === id);
+                });
+            }
+        });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    targets.forEach(t => observer.observe(t));
+});
+</script></body></html>

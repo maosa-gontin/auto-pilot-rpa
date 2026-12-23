@@ -1,0 +1,198 @@
+承知いたしました。実装の優先順位について、②「仕様書の作成」、③「電卓アプリを用いた説明資料の作成」、その後に①「解析ツールの改修」という順序で進めます。
+
+まずは、②と③のドキュメントを作成しました。開発チームへの共有や、今後のメンテナンス資料としてご活用ください。
+
+---
+
+# ② デスクトップアプリ操作プラグイン (`desktop_plugin`) 仕様書
+
+## 1. 概要
+
+本プラグインは、Pythonライブラリ **`pywinauto`** をラップし、RPAツールからWindowsデスクトップアプリケーション（Win32, UWP, WPF等）を操作するための機能を提供します。
+
+* **ファイル名**: `src/plugins/desktop_plugin.py`
+* **依存ライブラリ**: `pywinauto`
+* **推奨バックエンド**: `uia` (UI Automation) - Windows 10/11のモダンアプリ操作に必須です。
+
+## 2. アクション一覧
+
+YAMLシナリオの `action` フィールドで指定可能なコマンド一覧です。
+
+| アクション名 | 概要 | 必須パラメータ | 戻り値 (output_variable) |
+| --- | --- | --- | --- |
+| **`desktop_start_app`** | アプリの起動、または実行中プロセスへの接続 | `path` (起動時) または `title`/`process_id` (接続時) | **Application Object**<br>
+
+<br>(アプリ全体の操作ハンドル) |
+| **`desktop_get_window`** | 操作対象のメインウィンドウを特定 | `app_ref`, `selector` | **Window Object**<br>
+
+<br>(ウィンドウ操作ハンドル) |
+| **`desktop_click`** | 指定した要素をクリック | `window_ref`, `selector` | なし |
+| **`desktop_type`** | キー入力・文字列送信 | `window_ref`, `text` | なし |
+| **`desktop_get_text`** | 要素のテキストを取得 | `window_ref`, `selector` | **String**<br>
+
+<br>(取得したテキスト) |
+| **`desktop_wait`** | 要素が表示されるまで待機 | `window_ref`, `selector` | なし |
+| **`desktop_close_app`** | アプリケーションを終了 | `app_ref` | なし |
+
+## 3. 詳細仕様
+
+### 共通概念: `selector` (要素特定)
+
+多くの操作で `selector` パラメータを使用します。これは `pywinauto` の `child_window(**kwargs)` に展開されます。
+
+* **形式**: 辞書 (Dictionary)
+* **主なキー**:
+* `title`: ウィンドウタイトル（完全一致）
+* `title_re`: ウィンドウタイトル（正規表現）
+* `auto_id`: AutomationId（開発者定義ID、推奨）
+* `control_type`: 要素の種類（`Button`, `Edit`, `Document` など）
+* `class_name`: クラス名
+
+
+
+### 各アクション詳細
+
+#### 1. `desktop_start_app`
+
+* **機能**: 新規にアプリを起動するか、既存のアプリに接続します。
+* **パラメータ**:
+* `path`: 実行ファイルのパス (例: `"calc.exe"`). 新規起動時に使用。
+* `title`: 接続するウィンドウのタイトル (例: `"電卓"`). 既存プロセス接続時に使用。
+* `process_id`: プロセスID (int).
+* `backend`: `"uia"` (推奨) または `"win32"`.
+* `timeout`: 待機秒数 (デフォルト10).
+
+
+
+#### 2. `desktop_get_window`
+
+* **機能**: `app_ref` 内から、操作対象のトップレベルウィンドウを特定します。
+* **パラメータ**:
+* `app_ref`: `desktop_start_app` の戻り値。
+* `selector`: ウィンドウを特定する辞書 (例: `{title: "電卓"}`).
+* `timeout`: ウィンドウ表示までの待機秒数。
+
+
+
+#### 3. `desktop_click` / `desktop_type` / `desktop_get_text` / `desktop_wait`
+
+* **機能**: 特定したウィンドウ内の子要素に対して操作を行います。
+* **パラメータ**:
+* `window_ref`: `desktop_get_window` の戻り値。
+* `selector`: 対象要素を特定する辞書。
+* ※ `desktop_type` の場合、`selector` を省略するとウィンドウ全体にキーを送信します。
+
+
+* `text` (`desktop_type`のみ): 送信する文字列。`{ENTER}` などの特殊キーも可。
+
+
+
+---
+
+# ③ Windows 11 電卓アプリ操作ガイド
+
+本資料は、**Windows 11 標準電卓アプリ** を操作する実例を通して、`desktop_plugin` の使い方と「モダンアプリ特有の注意点」を解説します。
+
+## 1. 全体フロー
+
+Windows 10/11の標準アプリ（UWPアプリ）を操作する場合、**「起動」と「接続」を分ける** 手順が最も重要です。
+
+1. **起動**: `calc.exe` コマンドを叩く（これはランチャーであり、実体ではありません）。
+2. **再接続**: 実際に立ち上がった「電卓」というタイトルのウィンドウを持つプロセスに接続し直す。
+3. **操作**: ボタンや結果表示エリアを操作する。
+
+## 2. YAMLシナリオ解説
+
+以下は、動作検証済みのシナリオをブロックごとに解説したものです。
+
+### Step 1: 起動と再接続 (重要)
+
+```yaml
+# 1. ランチャーを起動 (ここでの output_variable は捨てます)
+- step_name: "電卓アプリを起動コマンド"
+  action: desktop_start_app
+  parameters:
+    path: "calc.exe"
+    backend: "uia"     # モダンアプリには必ず "uia" を指定
+    timeout: 5
+
+# 2. 実体プロセスにタイトル指定で接続
+- step_name: "起動した電卓アプリに接続"
+  action: desktop_start_app
+  parameters:
+    title: "電卓"      # 英語環境なら "Calculator"
+    backend: "uia"
+    timeout: 10        # 起動ラグを考慮して長めに
+  output_variable: "calc_app" # <--- これを以降の操作で使用
+
+```
+
+> **ポイント**: Windows 11の電卓は `calc.exe` 実行直後にプロセスIDが変わるため、`title` 指定での再接続が必須です。
+
+### Step 2: ウィンドウ特定
+
+```yaml
+- step_name: "メインウィンドウを特定"
+  action: desktop_get_window
+  parameters:
+    app_ref: "{{ calc_app }}"
+    selector:
+      title: "電卓"
+  output_variable: "main_win" # <--- ボタン操作の親となるウィンドウ
+
+```
+
+### Step 3: 要素の操作 (クリック)
+
+```yaml
+- step_name: "「5」ボタンをクリック"
+  action: desktop_click
+  parameters:
+    window_ref: "{{ main_win }}"
+    selector:
+      auto_id: "num5Button"    # 電卓アプリ固有のID
+      control_type: "Button"   # 要素の種類
+
+```
+
+> **AutomationIDの調べ方**: Microsoft製のツール **「Accessibility Insights for Windows」** や **「Inspect.exe」** を使用して確認します。
+
+### Step 4: 結果の取得と確認
+
+```yaml
+- step_name: "計算結果表示エリアを待機"
+  action: desktop_wait
+  parameters:
+    window_ref: "{{ main_win }}"
+    selector:
+      auto_id: "CalculatorResults" # 結果表示エリアのID
+    timeout: 5
+
+- step_name: "計算結果のテキストを取得"
+  action: desktop_get_text
+  parameters:
+    window_ref: "{{ main_win }}"
+    selector:
+      auto_id: "CalculatorResults"
+  output_variable: "calc_result"
+
+```
+
+> **実行結果**: ログには「表示は 8 です」のように取得されます。これはWindowsのアクセシビリティ機能が提供するテキストです。
+
+## 3. トラブルシューティング
+
+| 現象 | 原因と対策 |
+| --- | --- |
+| **要素が見つからない** | `auto_id` がOSのバージョンで変わった可能性があります。「Accessibility Insights」で最新のIDを確認してください。 |
+| **アプリに接続できない** | `title` が「電卓」でない（英語環境など）可能性があります。`title_re: ".*Calculator.*"` のように正規表現を試してください。 |
+| **操作が反応しない** | `backend: "uia"` になっているか確認してください。古い `"win32"` ではモダンアプリを操作できません。 |
+
+---
+
+以上で、プラグイン仕様書と操作ガイドの作成は完了です。
+
+次に、**①「解析ツール (`rpa_app_insptool.py`) の改修」** に着手します。
+この改修により、上記ガイドにあるような `auto_id` や `selector` を手動で調べる必要がなくなり、**Ctrl+Click** だけでYAML用のコードを自動生成できるようにします。
+
+準備ができ次第、改修案を提示します。よろしくお願いいたします。

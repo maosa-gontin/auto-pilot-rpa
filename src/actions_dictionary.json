@@ -1,0 +1,1682 @@
+[
+  {
+    "name": "create_envelope",
+    "description": "EDDP仕様に準拠したResult Envelope（ステータス管理用の辞書）を生成します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "any",
+          "description": "(任意) 処理が成功したかどうかの真偽値（\"True\" または \"False\"）。デフォルトは True。"
+        },
+        "status": {
+          "type": "any",
+          "description": "(任意) ステータスを表す文字列（例: \"SUCCESS\", \"ERROR\", \"EMPTY_DATA\"）。デフォルトは \"SUCCESS\"。"
+        },
+        "message": {
+          "type": "any",
+          "description": "(任意) 詳細な結果やエラー内容を表すメッセージ文字列。"
+        },
+        "gui_messages": {
+          "type": "any",
+          "description": "(任意) GUIログに出力したいメッセージの文字列またはリスト。"
+        },
+        "data": {
+          "type": "any",
+          "description": "(任意) 後続の処理に引き継ぎたい任意のデータ。"
+        },
+        "error": {
+          "type": "any",
+          "description": "(任意) エラー発生時の詳細情報（辞書など）。"
+        },
+        "artifacts": {
+          "type": "any",
+          "description": "(任意) 処理によって生成されたファイルパス等のリスト。"
+        }
+      },
+      "required": []
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "対象データが0件だったため、ステータスERRORのエンベロープを作成する",
+      "すべての処理が完了したことを示す、ステータスSUCCESSのエンベロープを生成する"
+    ]
+  },
+  {
+    "name": "get_current_time",
+    "description": "現在の日時を指定されたフォーマットの文字列で返します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "type": "any",
+          "description": "(任意) 日時の書式。デフォルトは`\"%Y/%m/%d %H:%M:%S\"`です。"
+        }
+      },
+      "required": []
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "現在時刻を`%Y%m%d`の形式で取得し、変数`today`に保存する"
+    ]
+  },
+  {
+    "name": "log_envelope_messages",
+    "description": "カスタムアクションの戻り値(エンベロープ)に含まれる `gui_messages` を、リストの括弧なしで綺麗にGUIへ出力します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "envelope": {
+          "type": "any",
+          "description": "(必須) `make_result` 関数で生成された辞書データを含む変数。"
+        }
+      },
+      "required": [
+        "envelope"
+      ]
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "変数`dl_count_result`の処理結果メッセージ(gui_messages)をログに出力する"
+    ]
+  },
+  {
+    "name": "log_to_gui",
+    "description": "YAMLから渡されたメッセージを、GUIのログエリアに表示します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "message": {
+          "type": "any",
+          "description": "(必須) GUIログに表示したいメッセージ文字列。"
+        }
+      },
+      "required": [
+        "message"
+      ]
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "処理が完了したことをログに表示する"
+    ]
+  },
+  {
+    "name": "read_json_file",
+    "description": "指定されたJSONファイルを読み込み、内容を辞書またはリストとして返します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) 読み込むJSONファイルのパス。"
+        },
+        "encoding": {
+          "type": "any",
+          "description": "(任意) ファイルの文字コード（デフォルト: utf-8）。"
+        }
+      },
+      "required": [
+        "filepath"
+      ]
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "`config.json`ファイルを読み込み、変数`config_data`に保存する"
+    ]
+  },
+  {
+    "name": "run_custom_action",
+    "description": "開発者が定義したPython関数を実行します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "function_name": {
+          "type": "any",
+          "description": "(必須) 実行したい関数の名前（文字列）。"
+        },
+        "args": {
+          "type": "any",
+          "description": "(任意) 指定した関数に渡したい引数をまとめた辞書。"
+        }
+      },
+      "required": [
+        "function_name"
+      ]
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "カスタム関数`calculate_tax`を実行し、結果を受け取る"
+    ]
+  },
+  {
+    "name": "set_gui_value",
+    "description": "カスタムGUI上の指定されたウィジェットに値を設定します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "widget_key": {
+          "type": "any",
+          "description": "(必須) 値を設定したいGUIウィジェットのキー。"
+        },
+        "value": {
+          "type": "any",
+          "description": "(必須) 設定したい値。"
+        }
+      },
+      "required": [
+        "widget_key",
+        "value"
+      ]
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "`result_display`という名前のテキストボックスに、変数`result_text`の値を表示する"
+    ]
+  },
+  {
+    "name": "set_variable",
+    "description": "指定された値をそのまま返し、変数として定義するために使用します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "any",
+          "description": "(必須) 変数に設定したい値。"
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "plugin_source": "core_plugin",
+    "example_instructions": [
+      "`https://www.google.com/` というURLを、変数`target_url`として保存する"
+    ]
+  },
+  {
+    "name": "append_csv_row",
+    "description": "指定されたCSVファイルの末尾に、新しい行としてデータを追記します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) 書き込むCSVファイルのパス。"
+        },
+        "data_to_write": {
+          "type": "any",
+          "description": "(必須) 追記したい行データ（リスト形式）。"
+        },
+        "encoding": {
+          "type": "any",
+          "description": "(任意) ファイルの文字コード（デフォルト: utf-8）。"
+        }
+      },
+      "required": [
+        "filepath",
+        "data_to_write"
+      ]
+    },
+    "plugin_source": "csv_plugin",
+    "example_instructions": [
+      "`output.csv`ファイルに、変数`new_data_row`の内容を追記する"
+    ]
+  },
+  {
+    "name": "read_csv_column",
+    "description": "指定されたCSVファイルの特定の1列から全データを読み込み、リストとして返します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) 読み込むCSVファイルのパス。"
+        },
+        "column_name": {
+          "type": "any",
+          "description": "(必須) 読み込みたい列のヘッダー名（1行目の値）。"
+        },
+        "encoding": {
+          "type": "any",
+          "description": "(任意) ファイルの文字コード（デフォルト: utf-8）。"
+        }
+      },
+      "required": [
+        "filepath",
+        "column_name"
+      ]
+    },
+    "plugin_source": "csv_plugin",
+    "example_instructions": [
+      "`data.csv`ファイルの`顧客名`列を読み込み、変数`customer_list`に保存する"
+    ]
+  },
+  {
+    "name": "desktop_click",
+    "description": "指定された要素をクリックします。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "window_ref": {
+          "type": "any",
+          "description": "(必須) 操作対象のウィンドウオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) クリックしたい要素を特定する条件（辞書形式）。"
+        }
+      },
+      "required": [
+        "window_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "desktop_plugin",
+    "example_instructions": [
+      "`計算`ボタンをクリックする"
+    ]
+  },
+  {
+    "name": "desktop_close_app",
+    "description": "アプリケーションを終了します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "app_ref": {
+          "type": "any",
+          "description": "(必須) 終了するアプリケーションオブジェクト。"
+        }
+      },
+      "required": [
+        "app_ref"
+      ]
+    },
+    "plugin_source": "desktop_plugin",
+    "example_instructions": [
+      "変数`notepad_app`のアプリを終了する"
+    ]
+  },
+  {
+    "name": "desktop_get_text",
+    "description": "指定された要素のテキストを取得します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "window_ref": {
+          "type": "any",
+          "description": "(必須) 操作対象のウィンドウオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 要素を特定する条件。"
+        }
+      },
+      "required": [
+        "window_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "desktop_plugin",
+    "example_instructions": [
+      "`結果表示`ラベルのテキストを取得し、変数`result_val`に保存する"
+    ]
+  },
+  {
+    "name": "desktop_get_window",
+    "description": "アプリケーションの中から操作対象となるトップレベルウィンドウを特定します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "app_ref": {
+          "type": "any",
+          "description": "(必須) `start_app` で取得したアプリケーションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) ウィンドウを特定する条件（辞書形式）。例: `{title: \"無題 - メモ帳\"}`"
+        }
+      },
+      "required": [
+        "app_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "desktop_plugin",
+    "example_instructions": [
+      "変数`notepad_app`から、タイトルが`無題 - メモ帳`のウィンドウを取得し、変数`main_win`とする"
+    ]
+  },
+  {
+    "name": "desktop_start_app",
+    "description": "アプリケーションを起動、または実行中のプロセスに接続します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "any",
+          "description": "(起動時) 実行ファイルのパス (例: \"notepad.exe\")。"
+        },
+        "process_id": {
+          "type": "any",
+          "description": "(接続時) 接続するプロセスID。"
+        },
+        "title": {
+          "type": "any",
+          "description": "(接続時) 接続するウィンドウのタイトル（正規表現可）。"
+        },
+        "backend": {
+          "type": "any",
+          "description": "(任意) \"uia\" (推奨) または \"win32\"。デフォルトは \"uia\"。"
+        }
+      },
+      "required": []
+    },
+    "plugin_source": "desktop_plugin",
+    "example_instructions": [
+      "`notepad.exe`を起動し、操作対象として変数`notepad_app`に保存する",
+      "プロセスID`1234`のアプリに接続する"
+    ]
+  },
+  {
+    "name": "desktop_type",
+    "description": "指定された要素（または現在のフォーカス）にキー入力を送信します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "window_ref": {
+          "type": "any",
+          "description": "(必須) 操作対象のウィンドウオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(任意) 入力先の要素。省略時はウィンドウ全体へ送信。"
+        },
+        "text": {
+          "type": "any",
+          "description": "(必須) 入力するテキスト。特殊キーは `{ENTER}` のように指定。"
+        }
+      },
+      "required": [
+        "window_ref",
+        "text"
+      ]
+    },
+    "plugin_source": "desktop_plugin",
+    "example_instructions": [
+      "編集エリアに`Hello World`と入力する",
+      "`保存`ダイアログで`{ENTER}`キーを押す"
+    ]
+  },
+  {
+    "name": "desktop_wait",
+    "description": "指定された要素が表示されるまで待機します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "window_ref": {
+          "type": "any",
+          "description": "(必須) 操作対象のウィンドウオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 待機対象の要素。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト秒数。"
+        }
+      },
+      "required": [
+        "window_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "desktop_plugin",
+    "example_instructions": [
+      "`完了`メッセージが表示されるまで待機する"
+    ]
+  },
+  {
+    "name": "append_excel_row",
+    "description": "指定されたExcelシートの最終行に、新しい行としてデータを追記します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) 書き込むExcelファイルのパス。"
+        },
+        "data_to_write": {
+          "type": "any",
+          "description": "(必須) 追記したい行データ（リスト形式）。"
+        },
+        "sheet_name": {
+          "type": "any",
+          "description": "(任意) 操作対象のシート名。"
+        }
+      },
+      "required": [
+        "filepath",
+        "data_to_write"
+      ]
+    },
+    "plugin_source": "excel_plugin",
+    "example_instructions": [
+      "`集計結果.xlsx`の`Sheet1`に、変数`summary_data`を追記する"
+    ]
+  },
+  {
+    "name": "read_excel_column",
+    "description": "指定されたExcelファイルの特定の1列から全データを読み込み、リストとして返します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) 読み込むExcelファイルのパス。"
+        },
+        "column_name": {
+          "type": "any",
+          "description": "(必須) 読み込みたい列のヘッダー名（1行目の値）。"
+        },
+        "sheet_name": {
+          "type": "any",
+          "description": "(任意) 操作対象のシート名。"
+        }
+      },
+      "required": [
+        "filepath",
+        "column_name"
+      ]
+    },
+    "plugin_source": "excel_plugin",
+    "example_instructions": [
+      "`売上データ.xlsx`の`金額`列を読み込み、変数`sales_figures`に保存する"
+    ]
+  },
+  {
+    "name": "read_excel_rows",
+    "description": "Excelシートの全行を読み込み、各行を一つの辞書としたリストを返します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) 読み込むExcelファイルのパス。"
+        },
+        "sheet_name": {
+          "type": "any",
+          "description": "(任意) 操作対象のシート名。"
+        }
+      },
+      "required": [
+        "filepath"
+      ]
+    },
+    "plugin_source": "excel_plugin",
+    "example_instructions": [
+      "`顧客リスト.xlsx`の全データを読み込み、変数`customers`に保存する"
+    ]
+  },
+  {
+    "name": "update_excel_cell_by_key",
+    "description": "指定された条件に一致する行を探し、特定の列の値を更新します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) Excelファイルのパス。"
+        },
+        "sheet_name": {
+          "type": "any",
+          "description": "(任意) シート名。省略時はアクティブシート。"
+        },
+        "lookup_col": {
+          "type": "any",
+          "description": "(必須) 検索対象の列名（キーとなる列）。"
+        },
+        "lookup_val": {
+          "type": "any",
+          "description": "(必須) 検索する値。"
+        },
+        "target_col": {
+          "type": "any",
+          "description": "(必須) 書き込み対象の列名。"
+        },
+        "update_val": {
+          "type": "any",
+          "description": "(必須) 書き込む値。"
+        },
+        "update_all": {
+          "type": "any",
+          "description": "(任意) trueなら一致する全行を更新、falseなら最初の1行のみ更新。デフォルトはfalse。"
+        }
+      },
+      "required": [
+        "filepath",
+        "lookup_col",
+        "lookup_val",
+        "target_col",
+        "update_val"
+      ]
+    },
+    "plugin_source": "excel_plugin",
+    "example_instructions": [
+      "`list.xlsx`の`ID`が`101`である行の、`状態`列を`完了`に更新する",
+      "`店舗一覧.xlsx`の`エリア`が`東京`である全行の`担当者`を`佐藤`に変更する（全件更新: true）"
+    ]
+  },
+  {
+    "name": "extract_text_from_pdf",
+    "description": "PDFファイルからテキストを抽出して返す。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) PDFファイルのパス"
+        }
+      },
+      "required": [
+        "filepath"
+      ]
+    },
+    "plugin_source": "integration_plugin",
+    "example_instructions": [
+      "`invoice.pdf`からテキストを抽出し、変数`pdf_content`に保存する"
+    ]
+  },
+  {
+    "name": "get_env_variable",
+    "description": "環境変数から値を取得する。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "any",
+          "description": "(必須) 環境変数名"
+        },
+        "default": {
+          "type": "any",
+          "description": "(任意) デフォルト値"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "plugin_source": "integration_plugin",
+    "example_instructions": [
+      "`API_KEY`という名前の環境変数を取得し、変数`api_key`に保存する"
+    ]
+  },
+  {
+    "name": "get_json_value",
+    "description": "JSON形式のデータから、指定されたパスの値を取得する。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "any",
+          "description": "(必須) JSONデータ（辞書またはリスト）"
+        },
+        "path": {
+          "type": "any",
+          "description": "(必須) 取得したい値へのパス (ドット区切り)"
+        }
+      },
+      "required": [
+        "data",
+        "path"
+      ]
+    },
+    "plugin_source": "integration_plugin",
+    "example_instructions": [
+      "変数`weather_data`の中から、`forecasts.0.temperature`のパスの値を取得し、変数`today_temp`に保存する"
+    ]
+  },
+  {
+    "name": "get_mime_type",
+    "description": "ファイルパスからMIMEタイプを推測して返す。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) ファイルのパス"
+        }
+      },
+      "required": [
+        "filepath"
+      ]
+    },
+    "plugin_source": "integration_plugin",
+    "example_instructions": [
+      "変数`attachment_path`のファイルのMIMEタイプを取得し、変数`mime_type`に保存する"
+    ]
+  },
+  {
+    "name": "load_file_as_base64",
+    "description": "ファイルを読み込み、Base64エンコードされた文字列として返す。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "filepath": {
+          "type": "any",
+          "description": "(必須) ファイルのパス"
+        }
+      },
+      "required": [
+        "filepath"
+      ]
+    },
+    "plugin_source": "integration_plugin",
+    "example_instructions": [
+      "`image.png`をBase64形式で読み込み、変数`encoded_image`に保存する"
+    ]
+  },
+  {
+    "name": "send_request",
+    "description": "指定されたURLにHTTPリクエストを送信し、応答を返す。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "any",
+          "description": "(必須) リクエスト先のURL"
+        },
+        "method": {
+          "type": "any",
+          "description": "(任意) HTTPメソッド (GET, POSTなど)。"
+        },
+        "headers": {
+          "type": "any",
+          "description": "(任意) リクエストヘッダー (辞書形式)"
+        },
+        "json_data": {
+          "type": "any",
+          "description": "(任意) POSTで送信するJSONデータ (辞書形式)"
+        }
+      },
+      "required": [
+        "url"
+      ]
+    },
+    "plugin_source": "integration_plugin",
+    "example_instructions": [
+      "天気予報APIにGETリクエストを送信し、結果を変数`weather_data`に保存する"
+    ]
+  },
+  {
+    "name": "speak_text",
+    "description": "指定されたテキスト文字列を、PCのスピーカーから音声で読み上げます。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "any",
+          "description": "(必須) 読み上げたいテキスト。"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "plugin_source": "voice_plugin",
+    "example_instructions": [
+      "処理が完了しました、と音声で読み上げる",
+      "変数`notification_message`の内容を読み上げる"
+    ]
+  },
+  {
+    "name": "attribute_equals",
+    "description": "指定要素の属性値が、期待した値と一致するか確認します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 属性を比較したい要素のセレクタ。"
+        },
+        "attribute_name": {
+          "type": "any",
+          "description": "(必須) 取得したい属性の名前(例: `class`)。"
+        },
+        "expected_value": {
+          "type": "any",
+          "description": "(必須) 比較対象の値。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "attribute_name",
+        "expected_value"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`カートボタン`要素の`class`属性が`disabled`と一致するか確認する"
+    ]
+  },
+  {
+    "name": "check_element",
+    "description": "チェックボックスやラジオボタンにチェックを入れます。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) チェック対象の要素セレクタ。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`利用規約に同意する`チェックボックスにチェックを入れる"
+    ]
+  },
+  {
+    "name": "click_and_download",
+    "description": "指定要素をクリックし、発生したダウンロードイベントを捕捉して保存します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) クリックするダウンロードボタンのセレクタ。"
+        },
+        "save_path": {
+          "type": "any",
+          "description": "(必須) ファイルの保存先パス（ファイル名含む）。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) ダウンロード開始までの待機時間（ミリ秒）。デフォルトは30000(30秒)。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "save_path"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`CSVダウンロード`ボタンをクリックして、`C:/downloads/data.csv`に保存する",
+      "`帳票出力`ボタンをクリックし、`report.pdf`として保存する（タイムアウト: 300000）"
+    ]
+  },
+  {
+    "name": "click_and_wait_for_popup",
+    "description": "指定要素をクリックし、新しく開いた別ウィンドウ（タブやポップアップ）を捕捉します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) クリック操作を行う元のブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) クリック対象（別窓を開くトリガーとなるリンクやボタン）のセレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) ポップアップが開くまでの待機時間（ミリ秒）。デフォルトは10000(10秒)。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`詳細リンク`をクリックして、新しく開いた画面を変数`popup_browser`に保存する",
+      "親画面の変数`browser`を使って`[別窓で開く]`ボタンをクリックし、戻り値を`new_window`に格納する。以降のステップでは`page_ref`に`new_window`を指定してポップアップ内を操作し、最後に閉じる"
+    ]
+  },
+  {
+    "name": "click_element",
+    "description": "指定された要素をクリックします。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) クリック対象の要素セレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ログインボタン`をクリックする",
+      "`次へ`と書かれたリンクをクリックする"
+    ]
+  },
+  {
+    "name": "close_browser",
+    "description": "起動したブラウザを終了します。（診断機能付き修正版）",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "browser_ref": {
+          "type": "any",
+          "description": "(必須) `start_browser`が返したブラウザセッションオブジェクト。"
+        }
+      },
+      "required": [
+        "browser_ref"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "変数`browser_session`に保存されたブラウザを閉じる"
+    ]
+  },
+  {
+    "name": "element_exists",
+    "description": "指定セレクタに一致する要素が1つ以上存在するか確認します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 存在を確認したい要素のセレクタ。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`エラー表示`要素が存在するか確認し、結果を変数`has_error`に保存する"
+    ]
+  },
+  {
+    "name": "execute_script",
+    "description": "ブラウザ上でJavaScriptコードを実行します。",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": []
+  },
+  {
+    "name": "get_attribute",
+    "description": "指定要素の特定のHTML属性の値を取得します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 属性を取得したい要素のセレクタ。"
+        },
+        "attribute_name": {
+          "type": "any",
+          "description": "(必須) 取得したい属性の名前(例: `href`)。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "attribute_name"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`製品リンク`要素の`href`属性を取得し、変数`product_url`に保存する"
+    ]
+  },
+  {
+    "name": "get_current_url",
+    "description": "現在のページのURLを取得します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        }
+      },
+      "required": [
+        "page_ref"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "現在のページのURLを取得し、変数`current_url`に保存する"
+    ]
+  },
+  {
+    "name": "get_text",
+    "description": "指定要素から表示テキストを取得します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) テキストを取得したい要素のセレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`エラーメッセージ`要素からテキストを取得し、変数`error_message`に保存する"
+    ]
+  },
+  {
+    "name": "get_title",
+    "description": "現在のページのタイトルを取得します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        }
+      },
+      "required": [
+        "page_ref"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "現在のページのタイトルを取得し、変数`page_title`に保存する"
+    ]
+  },
+  {
+    "name": "handle_next_dialog",
+    "description": "次に表示されるダイアログ（Alert/Confirm）を自動的に承諾(OK)または拒否(Cancel)するよう予約します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "action": {
+          "type": "any",
+          "description": "(任意) `accept` (OK) または `dismiss` (Cancel)。デフォルトは `accept`。"
+        }
+      },
+      "required": [
+        "page_ref"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "次に表示される確認ダイアログを自動的にOKするよう設定する",
+      "次の確認メッセージをキャンセルする"
+    ]
+  },
+  {
+    "name": "hover_element",
+    "description": "指定された要素の上にマウスカーソルを移動させます（ホバー）。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) ホバー対象の要素セレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`製品カテゴリ`メニューにマウスカーソルを合わせる"
+    ]
+  },
+  {
+    "name": "is_checked",
+    "description": "指定要素（チェックボックスなど）がチェックされているか確認します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 確認したい要素のセレクタ。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`メルマガ登録`チェックボックスがチェックされているか確認する"
+    ]
+  },
+  {
+    "name": "is_element_visible",
+    "description": "指定要素が画面上で表示されているか確認します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 確認したい要素のセレクタ。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ログアウトボタン`が表示されているか確認し、結果を変数`is_logged_in`に保存する"
+    ]
+  },
+  {
+    "name": "navigate_to",
+    "description": "指定されたURLにページを移動します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "url": {
+          "type": "any",
+          "description": "(必須) 移動先のURL。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:30000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "url"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`https://www.google.com/`にアクセスする",
+      "変数`target_url`のページに移動する"
+    ]
+  },
+  {
+    "name": "plugin_close_window",
+    "description": "対象のウィンドウ(タブ・ポップアップ)をブラウザ機能で安全に閉じます。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) 対象となるPlaywrightのPage/ブラウザセッションオブジェクト。"
+        }
+      },
+      "required": [
+        "page_ref"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ポップアップ画面`ウィンドウを安全に閉じる"
+    ]
+  },
+  {
+    "name": "press_key",
+    "description": "指定要素にキーボードのキーを押す操作をシミュレートします。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 操作対象の要素セレクタ。"
+        },
+        "key": {
+          "type": "any",
+          "description": "(必須) 押下するキーの名前(例: `Enter`, `ArrowDown`)。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "key"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`検索ボックス`で`Enter`キーを押す"
+    ]
+  },
+  {
+    "name": "run_custom_web_logic",
+    "description": "_run_custom_web_logicを実行します。",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": []
+  },
+  {
+    "name": "scroll_page",
+    "description": "ページを指定された方向に段階的にスクロールします。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "direction": {
+          "type": "any",
+          "description": "(任意) スクロール方向 (`top` or `bottom`)。"
+        }
+      },
+      "required": [
+        "page_ref"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "ページの一番下までスクロールする"
+    ]
+  },
+  {
+    "name": "select_option",
+    "description": "ドロップダウンリストから特定の選択肢を選びます。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) ドロップダウンリストのセレクタ。"
+        },
+        "value": {
+          "type": "any",
+          "description": "(任意) 選択したいoptionタグのvalue属性値。"
+        },
+        "label": {
+          "type": "any",
+          "description": "(任意) 選択したいoptionタグの表示テキスト（表示名）。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) 選択完了までの待機時間（ミリ秒）[デフォルト: 30000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`都道府県ドロップダウン`から`13`（東京都）をvalueで選択する",
+      "`部門ドロップダウン`から`366:Ｓｈｕｃａ Ｌ`をlabelで選択する"
+    ]
+  },
+  {
+    "name": "set_viewport_size",
+    "description": "ブラウザの表示領域のサイズを動的に変更します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "size": {
+          "type": "any",
+          "description": "(必須) `{\"width\": 1280, \"height\": 720}` の形式で指定。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "size"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "画面サイズを幅`1920`、高さ`1080`に変更する"
+    ]
+  },
+  {
+    "name": "start_browser",
+    "description": "新しいWebブラウザを起動し、操作の準備をします。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "headless": {
+          "type": "any",
+          "description": "(任意) `true`にすると、ブラウザを画面表示せずに実行します。"
+        },
+        "profile_name": {
+          "type": "any",
+          "description": "(任意) `profiles`フォルダ内の指定プロファイルを使用して起動します。"
+        },
+        "device": {
+          "type": "any",
+          "description": "(任意) `iPhone 13`などPlaywrightが定義するデバイス名を指定します。"
+        },
+        "basic_auth_user": {
+          "type": "any",
+          "description": "(任意) ベーシック認証（アクセス時のログインポップアップ）を突破するためのユーザー名。"
+        },
+        "basic_auth_pass": {
+          "type": "any",
+          "description": "(任意) ベーシック認証を突破するためのパスワード。"
+        }
+      },
+      "required": []
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "ブラウザを起動する",
+      "画面を表示せずに、`iPhone 13`としてブラウザを起動する"
+    ]
+  },
+  {
+    "name": "take_screenshot",
+    "description": "現在のブラウザ表示内容のスクリーンショットを撮影し保存します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "filepath": {
+          "type": "any",
+          "description": "(必須) 保存する画像ファイルのパス。"
+        },
+        "full_page": {
+          "type": "any",
+          "description": "(任意) `true`にするとページ全体を撮影します。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "filepath"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`output/result.png`という名前でスクリーンショットを撮る",
+      "変数`filepath`のパスに、ページ全体のスクリーンショットを保存する"
+    ]
+  },
+  {
+    "name": "tap_element",
+    "description": "要素に対してタッチ操作の「タップ」を実行します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) タップ対象の要素セレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`メニューボタン`をタップする"
+    ]
+  },
+  {
+    "name": "text_matches",
+    "description": "指定要素のテキストが、期待した文字列と一致するか確認します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) テキストを比較したい要素のセレクタ。"
+        },
+        "expected_text": {
+          "type": "any",
+          "description": "(必須) 比較対象の文字列。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "expected_text"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ステータス表示`要素のテキストが`完了`と一致するか確認する"
+    ]
+  },
+  {
+    "name": "type_text",
+    "description": "指定された要素に文字列を入力します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 入力対象の要素セレクタ。"
+        },
+        "text_to_type": {
+          "type": "any",
+          "description": "(必須) 入力したい文字列。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "text_to_type"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ユーザーID入力欄`に、変数`user_id`の値を入力する",
+      "`検索ボックス`に、`RPAとは`という文字を入力する"
+    ]
+  },
+  {
+    "name": "type_text_humanlike",
+    "description": "指定された要素に、人間のように一文字ずつ文字列を入力します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 入力対象の要素セレクタ。"
+        },
+        "text_to_type": {
+          "type": "any",
+          "description": "(必須) 入力したい文字列。"
+        },
+        "delay": {
+          "type": "any",
+          "description": "(任意) 各文字の入力間の待機時間（ミリ秒）。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "text_to_type"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`パスワード入力欄`に、変数`password`の値を人間のように入力する"
+    ]
+  },
+  {
+    "name": "upload_file",
+    "description": "input[type='file']要素に対してファイルをアップロードします。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) アップロード要素（inputタグ）のセレクタ。"
+        },
+        "filepaths": {
+          "type": "any",
+          "description": "(必須) アップロードするファイルのパス（文字列またはリスト）。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector",
+        "filepaths"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ファイル選択`ボタンに、変数`upload_csv_path`のファイルをセットする"
+    ]
+  },
+  {
+    "name": "wait",
+    "description": "指定された秒数だけ、処理を一時停止します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "seconds": {
+          "type": "any",
+          "description": "(必須) 待機する秒数。"
+        }
+      },
+      "required": [
+        "seconds"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "3秒間待機する"
+    ]
+  },
+  {
+    "name": "wait_for_element_attached",
+    "description": "指定された要素がDOMツリーに追加されるまで待機します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 待機対象の要素セレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:10000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`検索結果リスト`がDOMに追加されるまで待機する"
+    ]
+  },
+  {
+    "name": "wait_for_element_detached",
+    "description": "指定された要素がページから削除されるまで待機します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 待機対象の要素セレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:5000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ローディング画面`が消えるまで待機する"
+    ]
+  },
+  {
+    "name": "wait_for_element_visible",
+    "description": "指定された要素が画面に表示されるまで待機します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "selector": {
+          "type": "any",
+          "description": "(必須) 待機対象の要素セレクタ。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:10000]。"
+        }
+      },
+      "required": [
+        "page_ref",
+        "selector"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "`ログイン完了メッセージ`が表示されるまで待機する"
+    ]
+  },
+  {
+    "name": "wait_for_load_state",
+    "description": "ページの読み込み状態が特定になるまで待機します。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "page_ref": {
+          "type": "any",
+          "description": "(必須) ブラウザセッションオブジェクト。"
+        },
+        "state": {
+          "type": "any",
+          "description": "(任意) 待機状態 (`load`, `domcontentloaded`, `networkidle`など)。"
+        },
+        "timeout": {
+          "type": "any",
+          "description": "(任意) タイムアウト判定までの秒数(単位:ミリ秒)[デフォルト:30000]。"
+        }
+      },
+      "required": [
+        "page_ref"
+      ]
+    },
+    "plugin_source": "web_plugin",
+    "example_instructions": [
+      "ページの読み込みが完了するまで待機する"
+    ]
+  }
+]
