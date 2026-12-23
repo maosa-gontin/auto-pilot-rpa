@@ -1,8 +1,3 @@
-先ほどの `README.md` は内部にコードブロック（`````）が含まれていたため、表示が途中で崩れていました。
-
-全体を4つのバッククォート（``````）で囲み直しましたので、**枠の右上にあるコピーボタンを1回押すだけ**で、そのまま `README.md` に貼り付けられます。
-
-```markdown
 # Auto-Pilot RPA
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
